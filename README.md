@@ -56,7 +56,7 @@ This project uses **[uv](https://docs.astral.sh/uv/)** for dependency management
 
 ### Prerequisites
 
-* Python 3.13
+* Python 3.12, 3.13 or 3.14
 * `uv` installed (see [docs](https://docs.astral.sh/uv/getting-started/installation/))
 
 ### Setup for Development
