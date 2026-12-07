@@ -37,7 +37,7 @@ def plot_percent_modern_c() -> None:
     ax.legend()
 
     target_location = docs_dir / "modernc.png"
-    fig.savefig(target_location)
+    fig.savefig(target_location, metadata={"Software": None})
 
 
 if __name__ == "__main__":

@@ -14,7 +14,7 @@ lint-check:
 
 # Build the documentation using Zensical
 docs:
-  uv run --with matplotlib docs/plots.py
+  python docs/plots.py
   zensical build
 
 # Run the test suite.

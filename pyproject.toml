@@ -32,6 +32,7 @@ dev = [
     "rust-just>=1.46.0",
 ]
 docs = [
+    "matplotlib>=3.11.2",
     "mkdocstrings-python>=2.0.3",
     "zensical>=0.0.24",
 ]
