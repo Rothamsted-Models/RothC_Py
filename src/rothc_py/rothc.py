@@ -144,8 +144,7 @@ class RothC:
         Args:
             pool: Carbon pool size (t C/ha).
             rate_k: Decomposition rate constant for this pool (per year).
-            rate_m: Combined rate modifier (product of temperature, moisture and
-                plant cover modifiers).
+            rate_m: Combined rate modifier (temperature × moisture × plant cover).
             tstep: Timestep (1/12 for monthly, 1/365 for daily).
 
         Returns:

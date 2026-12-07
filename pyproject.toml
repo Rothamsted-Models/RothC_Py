@@ -60,6 +60,9 @@ select = [
     "PT",  # flake8-pytest-style
     "I",   # isort
 ]
+ignore = [
+    "RUF002", # ambiguous unicode in docstrings, e.g. × as a multiplication sign
+]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["E501"]
