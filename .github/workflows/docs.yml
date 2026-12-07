@@ -1,28 +1,39 @@
-name: Documentation
+name: docs
+
 on:
   push:
-    branches:
-      - main
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+    branches: [main]
+  # Build (but don't deploy) on PRs, so broken docs fail before merge.
+  pull_request:
+    branches: [main]
+
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.1.0
+      # `docs` does not include rust-just, so install `just` separately here.
+      - uses: extractions/setup-just@v4
+      - run: uv sync --group docs --locked
+      - run: uv run just docs
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          path: site
+
   deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.event_name == 'push'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - uses: actions/configure-pages@v5
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
-        with:
-          python-version: 3.x
-      - run: pip install zensical mkdocstrings-python
-      - run: zensical build --clean
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
-      - uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
         id: deployment

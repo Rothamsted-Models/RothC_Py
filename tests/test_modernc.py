@@ -1,5 +1,6 @@
 from datetime import datetime
-from rothc_py.modernc import percent_modern_c, MODERN_C_DECAY_LAMBDA
+
+from rothc_py.modernc import MODERN_C_DECAY_LAMBDA, percent_modern_c
 
 
 class TestModernC:

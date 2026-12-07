@@ -1,8 +1,8 @@
 import csv
+from collections.abc import Generator
 from datetime import datetime
 from math import exp
 from pathlib import Path
-from typing import Generator
 
 from .constants import MODERN_C_DECAY_LAMBDA
 
@@ -40,15 +40,16 @@ def _yield_values(start_year: int, start_month: int) -> Generator[float, None, N
             [
                 obs
                 for _, obs in zip(
-                    range(months_before_last_obs + 1), reversed(obs_values)
+                    range(months_before_last_obs + 1),
+                    reversed(obs_values),
+                    strict=False,
                 )
             ]
         )
     else:
         historic_values = []
 
-    for value in historic_values:
-        yield value
+    yield from historic_values
 
     excess_at_last_obs = obs_values[-1] - 100
 
@@ -88,6 +89,8 @@ def percent_modern_c(start_date: datetime, n_months: int) -> list[float]:
     return [
         value
         for _, value in zip(
-            range(n_months), _yield_values(start_date.year, start_date.month)
+            range(n_months),
+            _yield_values(start_date.year, start_date.month),
+            strict=False,
         )
     ]

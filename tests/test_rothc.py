@@ -1,11 +1,11 @@
-import numpy as np
-import pandas as pd
-import pytest
 import time
 from pathlib import Path
 
-from rothc_py import CarbonState, RothC, RothCParams
+import numpy as np
+import pandas as pd
+import pytest
 
+from rothc_py import CarbonState, RothC, RothCParams
 
 FIXTURE_DIR = Path(__file__).parent / "fixtures"
 

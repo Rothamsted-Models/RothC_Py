@@ -1,4 +1,9 @@
 repos:
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    # Keep in step with the uv_build range in pyproject.toml.
+    rev: 0.13.7
+    hooks:
+      - id: uv-lock
   - repo: local
     hooks:
       - id: lint

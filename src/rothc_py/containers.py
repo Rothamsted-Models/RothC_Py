@@ -19,7 +19,6 @@ from rothc_py.constants import (
     ZERO_THRESHOLD,
 )
 
-
 # =============================================================================
 # Model Parameters
 # =============================================================================
@@ -42,8 +41,10 @@ class RothCParams:
         bio_rate: Decomposition rate constant for Microbial Biomass (yr⁻¹).
         hum_rate: Decomposition rate constant for Humified Organic Matter (yr⁻¹).
         evap_factor: Factor to convert open-pan evaporation to evapotranspiration.
-        equilibrium_threshold: Spin-up convergence criterion: maximum annual TOC change (t C/ha).
-        zero_threshold: Minimum pool size for numerical stability in radiocarbon age calculations.
+        equilibrium_threshold: Spin-up convergence criterion: maximum annual TOC
+            change (t C/ha).
+        zero_threshold: Minimum pool size for numerical stability in radiocarbon
+            age calculations.
     """
 
     clay: float

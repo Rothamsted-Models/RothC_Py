@@ -3,3 +3,6 @@ venv/
 .venv/
 .envrc
 site/
+.ruff_cache/
+.pytest_cache/
+.coverage

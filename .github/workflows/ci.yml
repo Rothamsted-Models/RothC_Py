@@ -1,0 +1,78 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.1.0
+      # `dev` includes rust-just, so `just` is available via `uv run just`.
+      - run: uv sync --group dev --locked
+      - run: uv run just lint-check
+
+  # The Pythons to test are the `Programming Language :: Python :: 3.x`
+  # classifiers in pyproject.toml, so they are changed there, not here.
+  pythons:
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.classifiers.outputs.versions }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: pyproject.toml
+          sparse-checkout-cone-mode: false
+      - id: classifiers
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          import re
+          import sys
+          import tomllib
+
+          classifiers = tomllib.load(open("pyproject.toml", "rb"))["project"].get(
+              "classifiers", []
+          )
+          versions = sorted(
+              {
+                  m[1]
+                  for c in classifiers
+                  if (m := re.fullmatch(r"Programming Language :: Python :: (3\.\d+)", c))
+              },
+              key=lambda v: int(v.split(".")[1]),
+          )
+          if not versions:
+              sys.exit("no 'Programming Language :: Python :: 3.x' classifiers")
+          print(f"versions={json.dumps(versions)}")
+          PY
+
+  test:
+    needs: pythons
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ${{ fromJSON(needs.pythons.outputs.versions) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --group test --locked
+      - run: uv run pytest
+
+  smoke:
+    # Install the built wheel rather than the source tree, so a file missing
+    # from the wheel (such as the packaged modernc.csv) fails here.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.1.0
+      - run: uv build
+      - run: >-
+          uv run --isolated --no-project --with dist/*.whl
+          python -c "from rothc_py.modernc import percent_modern_c; import rothc_py"
